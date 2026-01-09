@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender Recruitment</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        .hero-section {
+            position: relative;
+            text-align: center;
+            padding: 100px 20px;
+            background: url('https://source.unsplash.com/1600x600/?business,office') no-repeat center center/cover;
+            color: white;
+        }
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .btn-custom {
+            margin: 5px;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+        .navbar-nav .nav-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+        }
+        .testimonial {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+        }
+        .footer-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Tender Recruit</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('view_tenders') }}">Tenders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('vendor_signup') }}">vendors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('contact') }}">Contact</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Welcome to Tender Recruitment</h1>
+            <p>Find and apply for the best tenders available.</p>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <div class="container mt-5 text-center">
+        {% if username %}
+            <h2>Welcome, {{ username }}!</h2>
+            <a href="{{ url_for('logout') }}" class="btn btn-danger btn-custom">Logout</a>
+        {% else %}
+            <h2>Join us today!</h2>
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-custom">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-success btn-custom">Register</a>
+        {% endif %}
+    </div>
+
+    <!-- Testimonials Section -->
+    <div class="container mt-5">
+        <h3 class="text-center">What Our Users Say</h3>
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="testimonial text-center">
+                    <p>"This platform has helped me secure multiple tenders. Highly recommended!"</p>
+                    <strong>- John Doe</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial text-center">
+                    <p>"Easy to use and great opportunities! Love this service."</p>
+                    <strong>- Jane Smith</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+        <p>&copy; 2025 Tender Recruit | All Rights Reserved</p>
+        <div class="footer-icons">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
